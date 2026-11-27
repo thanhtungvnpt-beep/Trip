@@ -1,0 +1,933 @@
+<!DOCTYPE html><html lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VENDOR TRIP BOOKING PRO</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            appDark: '#081125',
+            appPanel: '#0c1a3a',
+            appCardBg: '#0e1f48',
+            cyanGlow: '#00e5ff',
+            neonGreen: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Glass & Glow Styles -->
+<style data-purpose="glow-and-glass">
+    body {
+      background-color: #060d1f;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+      overflow-x: hidden;
+    }
+    
+    .glow-cyan-border {
+      border: 1px solid rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 15px rgba(0, 180, 255, 0.15), inset 0 0 10px rgba(0, 180, 255, 0.05);
+    }
+
+    .glow-cyan-border-active {
+      border: 1.5px solid #00f0ff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, #10214a 0%, #0c1836 100%);
+      border: 1px solid rgba(56, 114, 212, 0.4);
+      box-shadow: 0 8px 24px rgba(0, 5, 20, 0.6);
+    }
+
+    .card-top-inner-cyan {
+      background: linear-gradient(180deg, #094182 0%, #0d2757 100%);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+    }
+
+    .card-top-inner-purple {
+      background: linear-gradient(180deg, #2b1f66 0%, #171542 100%);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .sub-slot-light {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081125;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 4px;
+    }
+  </style>
+<!-- END: Custom Glass & Glow Styles -->
+</head>
+<body class="min-h-screen flex flex-col bg-[#070e22] text-slate-100 antialiased p-2 lg:p-3">
+<!-- BEGIN: TopHeader -->
+<header class="w-full flex items-center justify-between px-4 py-2 mb-2 bg-[#091533]/90 rounded-xl border border-sky-600/30 shadow-lg backdrop-blur-md" data-purpose="top-navigation">
+<!-- Brand Info -->
+<div class="flex items-center space-x-3">
+<!-- Bus Logo Icon -->
+<div class="w-11 h-11 rounded-xl bg-gradient-to-b from-sky-400 to-cyan-500 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.6)]">
+<svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+<path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-xl md:text-2xl font-black tracking-wide text-white uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+          VENDOR TRIP BOOKING PRO
+        </h1>
+<p class="text-xs md:text-[13px] text-sky-200/90 font-medium">
+          Quản lý đăng ký xe Vendor – 2 Lộ trình | 5 Chuyến/ngày (Đi: 08:05, 13:05 | Về: 17:00, 18:00, 20:00)
+        </p>
+</div>
+</div>
+<!-- Date selector, Notifications & User Profile -->
+<div class="flex items-center space-x-3">
+<!-- Date Selector Capsule -->
+<div class="flex items-center bg-[#11234f] border border-cyan-500/40 px-3 py-1.5 rounded-full text-xs font-semibold text-cyan-100 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
+<button aria-label="Previous Day" class="hover:text-cyan-300 px-1 font-bold text-sm">&lt;</button>
+<span class="flex items-center mx-2 gap-1.5">
+<svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<rect height="18" rx="2" stroke-width="2" width="18" x="3" y="4"></rect>
+<path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+          Thứ Hai, 30/11/2026
+        </span>
+<button aria-label="Next Day" class="hover:text-cyan-300 px-1 font-bold text-sm">&gt;</button>
+</div>
+<!-- Notification Bell -->
+<div class="relative cursor-pointer bg-[#11234f] p-2 rounded-full border border-sky-500/30 hover:border-cyan-400 transition">
+<svg class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="absolute -top-1 -right-1 bg-red-600 text-white font-bold rounded-full w-4 h-4 flex items-center justify-center text-[10px] ring-2 ring-slate-900">
+          3
+        </span>
+</div>
+<!-- User Profile -->
+<div class="flex items-center space-x-2 pl-2">
+<div class="w-9 h-9 rounded-full bg-slate-200 text-slate-900 flex items-center justify-center font-bold text-sm ring-2 ring-cyan-400">
+<svg class="w-6 h-6 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<div class="text-left text-xs leading-tight">
+<div class="font-bold text-white tracking-wide">Nguyễn Văn A</div>
+<div class="text-[11px] text-sky-300">Điều phối</div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: MainDashboardLayout -->
+<div class="flex flex-1 gap-2.5 overflow-hidden">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-56 shrink-0 flex flex-col justify-between bg-[#091533]/90 rounded-xl border border-sky-600/30 p-2.5 backdrop-blur-md" data-purpose="left-sidebar">
+<!-- Menu Navigation -->
+<nav aria-label="Main Navigation" class="space-y-1.5">
+<!-- Active Tab: Roadmap & Đăng ký -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold text-xs shadow-md border border-purple-400/40" href="#">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Roadmap &amp; Đăng ký</span>
+</a>
+<!-- Menu Item: Đăng ký cố định -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-sky-950/60 font-medium text-xs transition" href="#">
+<svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="leading-tight">
+<div>Đăng ký cố định</div>
+<div class="text-[10px] text-slate-400">(Theo tháng)</div>
+</div>
+</a>
+<!-- Menu Item: Đăng ký vãng lai -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-sky-950/60 font-medium text-xs transition" href="#">
+<svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<rect height="18" rx="2" stroke-width="2" width="18" x="3" y="4"></rect>
+<path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" stroke-width="2"></path>
+<circle cx="12" cy="14" fill="currentColor" r="2"></circle>
+</svg>
+<div class="leading-tight">
+<div>Đăng ký vãng lai</div>
+<div class="text-[10px] text-slate-400">(Theo ngày)</div>
+</div>
+</a>
+<!-- Menu Item: Danh sách & Điều phối -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-sky-950/60 font-medium text-xs transition" href="#">
+<svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Danh sách &amp; Điều phối</span>
+</a>
+<!-- Menu Item: Báo cáo & Thống kê -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-sky-950/60 font-medium text-xs transition" href="#">
+<svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Báo cáo &amp; Thống kê</span>
+</a>
+<!-- Menu Item: Cài đặt -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-sky-950/60 font-medium text-xs transition" href="#">
+<svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Cài đặt</span>
+</a>
+</nav>
+<!-- Sidebar Bottom Bus Thumbnail Graphic -->
+<div class="mt-4 rounded-xl overflow-hidden border border-cyan-500/40 relative shadow-lg group">
+<img alt="Xe bus vận chuyển vendor tại cao tốc hoàng hôn" class="w-full h-36 object-cover object-center transform group-hover:scale-105 transition duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-nSGeYtP84iC89PBgBcZvkbG2tHyW2wyaD7xcPttrVPSBaf1p-VeOascz6Oj62JreJgQk8HPoKSxDy3s7b_AKkanRf7V874Av6pud9YPG7E8WWwJmw3ST5At0u4V0VIPSw24Jzbp1eywMI9YXpnPgjZKCvA3tMFHpVhb6OVJUIpuQyuR_hKXfmguDmAA27SWhYrkDk7mn0v4AjXvvDHQ07LU4q3eCc15sTB_WHtQ">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-2 left-2 right-2 text-center text-[10px] text-cyan-200/90 font-medium">
+          Dịch vụ xe đưa đón Vendor SEV
+        </div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 flex flex-col gap-2 overflow-y-auto" data-purpose="dashboard-main-view">
+<!-- Top Row: Route Headers (Lộ trình 1 & Lộ trình 2) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-3" data-purpose="route-selectors">
+<!-- Route 1 Capsule -->
+<div class="flex items-center bg-[#0d204d] border border-cyan-400/50 rounded-xl px-4 py-2 shadow-[0_0_12px_rgba(0,180,255,0.2)]">
+<div class="flex items-center gap-2 bg-[#2563eb] text-white px-3.5 py-1.5 rounded-lg text-sm font-bold shadow-md">
+<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+<path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"></path>
+</svg>
+<span>Lộ trình 1</span>
+</div>
+<div class="ml-4 font-black tracking-wider text-sm md:text-base text-white flex items-center gap-2">
+<span>SEV</span>
+<span class="text-cyan-400 font-bold">➔</span>
+<span>HJVN</span>
+<span class="text-cyan-400 font-bold">➔</span>
+<span>KHV</span>
+<span class="text-cyan-400 font-bold">➔</span>
+<span>HS</span>
+</div>
+</div>
+<!-- Route 2 Capsule -->
+<div class="flex items-center bg-[#131b4d] border border-indigo-400/50 rounded-xl px-4 py-2 shadow-[0_0_12px_rgba(99,102,241,0.2)]">
+<div class="flex items-center gap-2 bg-[#6366f1] text-white px-3.5 py-1.5 rounded-lg text-sm font-bold shadow-md">
+<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+<path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"></path>
+</svg>
+<span>Lộ trình 2</span>
+</div>
+<div class="ml-4 font-black tracking-wider text-sm md:text-base text-white flex items-center gap-2 truncate">
+<span>SEV</span>
+<span class="text-indigo-400 font-bold">➔</span>
+<span>HJ</span>
+<span class="text-indigo-400 font-bold">➔</span>
+<span>KT</span>
+<span class="text-indigo-400 font-bold">➔</span>
+<span>DREAM</span>
+<span class="text-indigo-400 font-bold">➔</span>
+<span>DAALL</span>
+</div>
+</div>
+</section>
+<!-- Second Row: Daily 5-Trip Timeline Badges -->
+<section class="grid grid-cols-6 gap-2" data-purpose="trip-schedule-bar"><!-- Schedule Label -->
+<div class="flex items-center justify-center gap-2 bg-[#0e1f48] border border-cyan-500/40 rounded-xl px-2 py-2 text-xs font-bold text-cyan-200 h-full shadow-sm text-center">
+  <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <rect height="18" rx="2" stroke-width="2" width="18" x="3" y="4"></rect>
+    <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" stroke-width="2"></path>
+  </svg>
+  <span class="leading-tight">Lịch 5 chuyến / ngày</span>
+</div>
+<!-- Chuyến 1 - Đi 08:05 -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-b from-[#064e3b] to-[#043327] border border-emerald-400/60 rounded-xl p-1.5 shadow-[0_0_12px_rgba(16,185,129,0.3)] h-full">
+  <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-300 leading-none">
+    <span class="text-amber-300 text-xs">☀️</span>
+    <span>Chuyến 1 – Đi</span>
+  </div>
+  <div class="text-base font-black text-white tracking-wide leading-none my-1 tabular-nums">08:05</div>
+  <div class="text-[10px] text-emerald-200 font-medium leading-none">(SEV ➔ Vendor)</div>
+</div>
+<!-- Chuyến 2 - Đi 13:05 -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-b from-[#0c4a6e] to-[#082f49] border border-cyan-400/60 rounded-xl p-1.5 shadow-[0_0_12px_rgba(6,182,212,0.3)] h-full">
+  <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-cyan-300 leading-none">
+    <span class="text-amber-300 text-xs">☀️</span>
+    <span>Chuyến 2 – Đi</span>
+  </div>
+  <div class="text-base font-black text-white tracking-wide leading-none my-1 tabular-nums">13:05</div>
+  <div class="text-[10px] text-cyan-200 font-medium leading-none">(SEV ➔ Vendor)</div>
+</div>
+<!-- Chuyến 3 - Về 17:00 -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-b from-[#4c1d95] to-[#2e1065] border border-purple-400/60 rounded-xl p-1.5 shadow-[0_0_12px_rgba(168,85,247,0.3)] h-full">
+  <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-purple-200 leading-none">
+    <span class="text-indigo-200 text-xs">🌙</span>
+    <span>Chuyến 3 – Về</span>
+  </div>
+  <div class="text-base font-black text-white tracking-wide leading-none my-1 tabular-nums">17:00</div>
+  <div class="text-[10px] text-purple-200 font-medium leading-none">(Vendor ➔ SEV)</div>
+</div>
+<!-- Chuyến 4 - Về 18:00 -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-b from-[#4c1d95] to-[#2e1065] border border-purple-400/60 rounded-xl p-1.5 shadow-[0_0_12px_rgba(168,85,247,0.3)] h-full">
+  <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-purple-200 leading-none">
+    <span class="text-indigo-200 text-xs">🌙</span>
+    <span>Chuyến 4 – Về</span>
+  </div>
+  <div class="text-base font-black text-white tracking-wide leading-none my-1 tabular-nums">18:00</div>
+  <div class="text-[10px] text-purple-200 font-medium leading-none">(Vendor ➔ SEV)</div>
+</div>
+<!-- Chuyến 5 - Về 20:00 -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-b from-[#4c1d95] to-[#2e1065] border border-purple-400/60 rounded-xl p-1.5 shadow-[0_0_12px_rgba(168,85,247,0.3)] h-full">
+  <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-purple-200 leading-none">
+    <span class="text-indigo-200 text-xs">🌙</span>
+    <span>Chuyến 5 – Về</span>
+  </div>
+  <div class="text-base font-black text-white tracking-wide leading-none my-1 tabular-nums">20:00</div>
+  <div class="text-[10px] text-purple-200 font-medium leading-none">(Vendor ➔ SEV)</div>
+</div></section>
+<!-- Row 1 Cards: Route 1 (3 Vendors: HJVN, KHV, HS) -->
+<section class="grid grid-cols-3 gap-2.5" data-purpose="route-1-vendors"><!-- CARD 1: HJVN -->
+<article class="glass-card rounded-xl p-2.5 border border-sky-500/50 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-2 border-b border-sky-700/40 min-h-[38px]">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1.5">
+        <span class="text-base font-black text-white tracking-wide">HJVN</span>
+        <span class="text-[11px] text-sky-300 font-medium">(HOJEONG VINA)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-bold text-sky-200 bg-sky-950/80 px-2 py-0.5 rounded-full border border-sky-400/40 shrink-0">
+      <svg class="w-3 h-3 text-sky-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">10</strong></span>
+    </div>
+  </div>
+  <!-- Card Content: Two Columns (Đi vs Về) -->
+  <div class="grid grid-cols-2 gap-2 mt-2 flex-1">
+    <!-- Đi (SEV -> HJVN) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ HJVN)</span>
+      </div>
+      <div class="p-1.5 grid grid-cols-2 gap-1.5 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-xs">
+        <!-- 08:05 slot -->
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-emerald-950 pb-1 border-b border-emerald-300/70 tabular-nums">08:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-emerald-800 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">7</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">1</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-emerald-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">8</span></div>
+        </div>
+        <!-- 13:05 slot -->
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-sky-950 pb-1 border-b border-sky-300/70 tabular-nums">13:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-sky-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (HJVN -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (HJVN ➔ SEV)</span>
+      </div>
+      <div class="p-1.5 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-1 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">3</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">2</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-xs text-purple-950 pt-1 border-t border-purple-300 leading-none px-1">
+          <span>Tổng chuyến về</span> <span class="text-xs tabular-nums font-black">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- CARD 2: KHV -->
+<article class="glass-card rounded-xl p-2.5 border border-sky-500/50 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-2 border-b border-sky-700/40 min-h-[38px]">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1.5">
+        <span class="text-base font-black text-white tracking-wide">KHV</span>
+        <span class="text-[11px] text-sky-300 font-medium">(KHVINA)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-bold text-sky-200 bg-sky-950/80 px-2 py-0.5 rounded-full border border-sky-400/40 shrink-0">
+      <svg class="w-3 h-3 text-sky-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">12</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-2 mt-2 flex-1">
+    <!-- Đi (SEV -> KHV) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ KHV)</span>
+      </div>
+      <div class="p-1.5 grid grid-cols-2 gap-1.5 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-xs">
+        <!-- 08:05 -->
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-emerald-950 pb-1 border-b border-emerald-300/70 tabular-nums">08:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-emerald-800 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">9</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">1</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-emerald-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">10</span></div>
+        </div>
+        <!-- 13:05 -->
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-sky-950 pb-1 border-b border-sky-300/70 tabular-nums">13:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-sky-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (KHV -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (KHV ➔ SEV)</span>
+      </div>
+      <div class="p-1.5 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-1 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">4</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">3</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">2</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-xs text-purple-950 pt-1 border-t border-purple-300 leading-none px-1">
+          <span>Tổng chuyến về</span> <span class="text-xs tabular-nums font-black">9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- CARD 3: HS -->
+<article class="glass-card rounded-xl p-2.5 border border-sky-500/50 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-2 border-b border-sky-700/40 min-h-[38px]">
+    <div class="flex items-center gap-2">
+      <svg class="w-5 h-5 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1.5">
+        <span class="text-base font-black text-white tracking-wide">HS</span>
+        <span class="text-[11px] text-sky-300 font-medium">(HSTEC)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-1 text-[11px] font-bold text-sky-200 bg-sky-950/80 px-2 py-0.5 rounded-full border border-sky-400/40 shrink-0">
+      <svg class="w-3 h-3 text-sky-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">8</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-2 mt-2 flex-1">
+    <!-- Đi (SEV -> HS) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ HS)</span>
+      </div>
+      <div class="p-1.5 grid grid-cols-2 gap-1.5 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-xs">
+        <!-- 08:05 -->
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-emerald-950 pb-1 border-b border-emerald-300/70 tabular-nums">08:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-emerald-800 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">6</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">0</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-emerald-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">6</span></div>
+        </div>
+        <!-- 13:05 -->
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-xs text-sky-950 pb-1 border-b border-sky-300/70 tabular-nums">13:05</div>
+          <div class="text-[11px] space-y-1 my-1 font-bold text-slate-800">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-800 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-xs text-slate-900 pt-1 border-t border-sky-300/70 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (HS -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 bg-slate-900/50 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-xs font-bold text-white py-1 flex items-center justify-center gap-1.5 leading-none">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (HS ➔ SEV)</span>
+      </div>
+      <div class="p-1.5 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-1 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">2</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">3</span>
+            </div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-xs text-purple-950 pb-1 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="flex items-center justify-center gap-1 font-black text-xs text-purple-950 my-auto py-1">
+              <span class="text-[10px] text-purple-700">👤</span> <span class="tabular-nums">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-xs text-purple-950 pt-1 border-t border-purple-300 leading-none px-1">
+          <span>Tổng chuyến về</span> <span class="text-xs tabular-nums font-black">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article></section>
+<!-- Row 2 Cards: Route 2 (4 Vendors: HJ, KT, DREAM, DAALL) -->
+<section class="grid grid-cols-4 gap-2.5" data-purpose="route-2-vendors"><!-- CARD 4: HJ -->
+<article class="glass-card rounded-xl p-2 border border-indigo-500/40 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-1.5 border-b border-slate-700/50 min-h-[34px]">
+    <div class="flex items-center gap-1.5 truncate">
+      <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1 truncate">
+        <span class="text-sm font-black text-white">HJ</span>
+        <span class="text-[10px] text-slate-300 truncate">(HOJEONGB)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-0.5 text-[10px] font-bold text-indigo-200 bg-indigo-950/80 px-1.5 py-0.5 rounded-full border border-indigo-400/40 shrink-0">
+      <span>👤</span>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">6</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-1.5 mt-1.5 flex-1">
+    <!-- Đi (SEV -> HJ) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ HJ)</span>
+      </div>
+      <div class="p-1 grid grid-cols-2 gap-1 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-[10px]">
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-emerald-950 pb-0.5 border-b border-emerald-300 tabular-nums">08:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-emerald-900 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">4</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">0</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-emerald-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">4</span></div>
+        </div>
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-sky-950 pb-0.5 border-b border-sky-300 tabular-nums">13:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-sky-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (HJ -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (HJ ➔ SEV)</span>
+      </div>
+      <div class="p-1 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-0.5 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 1</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-[10px] text-purple-950 pt-0.5 border-t border-purple-300 leading-none px-0.5">
+          <span>Tổng</span> <span class="text-xs tabular-nums font-black">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- CARD 5: KT -->
+<article class="glass-card rounded-xl p-2 border border-indigo-500/40 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-1.5 border-b border-slate-700/50 min-h-[34px]">
+    <div class="flex items-center gap-1.5 truncate">
+      <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1 truncate">
+        <span class="text-sm font-black text-white">KT</span>
+        <span class="text-[10px] text-slate-300 truncate">(KTECH)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-0.5 text-[10px] font-bold text-indigo-200 bg-indigo-950/80 px-1.5 py-0.5 rounded-full border border-indigo-400/40 shrink-0">
+      <span>👤</span>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">7</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-1.5 mt-1.5 flex-1">
+    <!-- Đi (SEV -> KT) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ KT)</span>
+      </div>
+      <div class="p-1 grid grid-cols-2 gap-1 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-[10px]">
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-emerald-950 pb-0.5 border-b border-emerald-300 tabular-nums">08:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-emerald-900 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">5</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">0</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-emerald-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">5</span></div>
+        </div>
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-sky-950 pb-0.5 border-b border-sky-300 tabular-nums">13:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-sky-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (KT -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (KT ➔ SEV)</span>
+      </div>
+      <div class="p-1 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-0.5 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 3</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-[10px] text-purple-950 pt-0.5 border-t border-purple-300 leading-none px-0.5">
+          <span>Tổng</span> <span class="text-xs tabular-nums font-black">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- CARD 6: DREAM -->
+<article class="glass-card rounded-xl p-2 border border-indigo-500/40 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-1.5 border-b border-slate-700/50 min-h-[34px]">
+    <div class="flex items-center gap-1.5 truncate">
+      <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1 truncate">
+        <span class="text-sm font-black text-white">DREAM</span>
+        <span class="text-[10px] text-slate-300 truncate">(DREAM TECH)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-0.5 text-[10px] font-bold text-indigo-200 bg-indigo-950/80 px-1.5 py-0.5 rounded-full border border-indigo-400/40 shrink-0">
+      <span>👤</span>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">6</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-1.5 mt-1.5 flex-1">
+    <!-- Đi (SEV -> DREAM) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ DREAM)</span>
+      </div>
+      <div class="p-1 grid grid-cols-2 gap-1 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-[10px]">
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-emerald-950 pb-0.5 border-b border-emerald-300 tabular-nums">08:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-emerald-900 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">5</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">0</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-emerald-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">5</span></div>
+        </div>
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-sky-950 pb-0.5 border-b border-sky-300 tabular-nums">13:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">2</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-sky-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">2</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (DREAM -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (DREAM ➔ SEV)</span>
+      </div>
+      <div class="p-1 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-0.5 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-[10px] text-purple-950 pt-0.5 border-t border-purple-300 leading-none px-0.5">
+          <span>Tổng</span> <span class="text-xs tabular-nums font-black">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<!-- CARD 7: DAALL -->
+<article class="glass-card rounded-xl p-2 border border-indigo-500/40 flex flex-col justify-between h-full">
+  <!-- Card Header -->
+  <div class="flex items-center justify-between pb-1.5 border-b border-slate-700/50 min-h-[34px]">
+    <div class="flex items-center gap-1.5 truncate">
+      <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M4 19h16v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm14-4h2v2h-2zm-5 0h2v2h-2zm-5 0h2v2H8zm-4 0h2v2H4zm16-7l-6 4V4L2 8v9h20V4z"></path>
+      </svg>
+      <div class="flex items-baseline gap-1 truncate">
+        <span class="text-sm font-black text-white">DAALL</span>
+        <span class="text-[10px] text-slate-300 truncate">(DAALL PRECISION)</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-0.5 text-[10px] font-bold text-indigo-200 bg-indigo-950/80 px-1.5 py-0.5 rounded-full border border-indigo-400/40 shrink-0">
+      <span>👤</span>
+      <span>Tổng: <strong class="text-white font-extrabold tabular-nums">7</strong></span>
+    </div>
+  </div>
+  <!-- Card Content -->
+  <div class="grid grid-cols-2 gap-1.5 mt-1.5 flex-1">
+    <!-- Đi (SEV -> DAALL) -->
+    <div class="rounded-lg overflow-hidden border border-sky-400/40 flex flex-col justify-between">
+      <div class="bg-[#1e40af] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-cyan-300">➔</span>
+        <span>Đi (SEV ➔ DAALL)</span>
+      </div>
+      <div class="p-1 grid grid-cols-2 gap-1 bg-[#dbeafe] flex-1 text-slate-900 font-semibold text-[10px]">
+        <div class="bg-[#bbf7d0] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-emerald-950 pb-0.5 border-b border-emerald-300 tabular-nums">08:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-emerald-900 leading-none"><span>👤 Cố định</span> <span class="font-black text-xs tabular-nums text-emerald-950">3</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">0</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-emerald-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">3</span></div>
+        </div>
+        <div class="bg-[#bae6fd] rounded p-1 flex flex-col justify-between shadow-sm">
+          <div class="font-extrabold text-center text-[10px] text-sky-950 pb-0.5 border-b border-sky-300 tabular-nums">13:05</div>
+          <div class="space-y-0.5 my-1 font-bold">
+            <div class="flex items-center justify-between text-slate-400 opacity-60 leading-none"><span>👤 Cố định</span> <span class="font-bold text-xs tabular-nums text-slate-400">-</span></div>
+            <div class="flex items-center justify-between text-sky-900 leading-none"><span>👤 Vãng lai</span> <span class="font-black text-xs tabular-nums text-sky-950">4</span></div>
+          </div>
+          <div class="flex items-center justify-between font-black text-[10px] text-slate-900 pt-0.5 border-t border-sky-300 leading-none"><span>Tổng</span> <span class="text-xs tabular-nums font-black">4</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Về (DAALL -> SEV) -->
+    <div class="rounded-lg overflow-hidden border border-purple-400/40 flex flex-col justify-between">
+      <div class="bg-[#5b21b6] text-center text-[10px] font-bold text-white py-0.5 flex items-center justify-center gap-1 leading-tight">
+        <span class="text-purple-300">🌙</span>
+        <span>Về (DAALL ➔ SEV)</span>
+      </div>
+      <div class="p-1 flex flex-col justify-between bg-[#ede9fe] flex-1 text-slate-900">
+        <div class="grid grid-cols-3 gap-0.5 flex-1 items-center">
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">17:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 3</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">18:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+          <div class="text-center flex flex-col justify-between h-full py-0.5">
+            <div class="font-bold text-[9px] text-purple-950 pb-0.5 border-b border-purple-300 tabular-nums">20:00</div>
+            <div class="font-black text-xs text-purple-950 my-auto py-1 tabular-nums">👤 2</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between font-black text-[10px] text-purple-950 pt-0.5 border-t border-purple-300 leading-none px-0.5">
+          <span>Tổng</span> <span class="text-xs tabular-nums font-black">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article></section>
+<!-- Bottom Summary Footer Bar -->
+<footer class="mt-auto grid grid-cols-12 gap-2 pt-1" data-purpose="bottom-summary-statistics"><!-- Summary Title Capsule -->
+<div class="col-span-2 flex items-center justify-center gap-2 bg-[#0e1f48] border border-cyan-400/40 rounded-xl px-2 py-1.5 text-white font-bold text-xs shadow-md h-full">
+  <svg class="w-5 h-5 text-cyan-300 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v1h8v-1zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 16v-1a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v1h-3zM4.75 12.094A5.973 5.973 0 004 15v1H1v-1a3 3 0 013.75-2.906z"></path>
+  </svg>
+  <div class="leading-tight text-center">
+    <div class="tracking-wide">Tổng quan</div>
+    <div class="text-[10px] text-cyan-300 font-medium">trong ngày</div>
+  </div>
+</div>
+<!-- Chuyến đi 08:05 Detail Capsule -->
+<div class="col-span-2 bg-[#0f2347] border border-emerald-400/50 rounded-xl px-2 py-1.5 flex flex-col justify-center text-center h-full">
+  <div class="flex items-center justify-center gap-1 text-[11px] font-bold text-emerald-300 leading-none">
+    <span>☀️</span>
+    <span>Chuyến đi 08:05</span>
+  </div>
+  <div class="text-[11px] text-slate-200 font-medium mt-1 leading-tight">
+    Cố định: <span class="font-black text-white text-xs tabular-nums">38</span> | Vãng lai: <span class="font-black text-white text-xs tabular-nums">1</span> | Tổng: <span class="font-black text-emerald-300 text-xs tabular-nums">39</span>
+  </div>
+</div>
+<!-- Chuyến đi 13:05 Detail Capsule -->
+<div class="col-span-2 bg-[#0f2347] border border-sky-400/50 rounded-xl px-2 py-1.5 flex flex-col justify-center text-center h-full">
+  <div class="flex items-center justify-center gap-1 text-[11px] font-bold text-sky-300 leading-none">
+    <span>☀️</span>
+    <span>Chuyến đi 13:05</span>
+  </div>
+  <div class="text-[11px] text-slate-200 font-medium mt-1 leading-tight">
+    Vãng lai: <span class="font-black text-white text-xs tabular-nums">18</span> | Tổng: <span class="font-black text-sky-300 text-xs tabular-nums">18</span>
+  </div>
+</div>
+<!-- Về 17:00 Capsule -->
+<div class="col-span-1 bg-[#171c47] border border-purple-400/50 rounded-xl px-1 py-1.5 flex flex-col justify-center text-center h-full">
+  <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-purple-300 leading-none">
+    <span>🌙</span>
+    <span>Về 17:00</span>
+  </div>
+  <div class="text-[11px] text-slate-200 font-medium mt-1 leading-tight">
+    Tổng: <span class="font-black text-white text-xs tabular-nums">16</span>
+  </div>
+</div>
+<!-- Về 18:00 Capsule -->
+<div class="col-span-1 bg-[#171c47] border border-purple-400/50 rounded-xl px-1 py-1.5 flex flex-col justify-center text-center h-full">
+  <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-purple-300 leading-none">
+    <span>🌙</span>
+    <span>Về 18:00</span>
+  </div>
+  <div class="text-[11px] text-slate-200 font-medium mt-1 leading-tight">
+    Tổng: <span class="font-black text-white text-xs tabular-nums">14</span>
+  </div>
+</div>
+<!-- Về 20:00 Capsule -->
+<div class="col-span-1 bg-[#171c47] border border-purple-400/50 rounded-xl px-1 py-1.5 flex flex-col justify-center text-center h-full">
+  <div class="flex items-center justify-center gap-1 text-[10px] font-bold text-purple-300 leading-none">
+    <span>🌙</span>
+    <span>Về 20:00</span>
+  </div>
+  <div class="text-[11px] text-slate-200 font-medium mt-1 leading-tight">
+    Tổng: <span class="font-black text-white text-xs tabular-nums">13</span>
+  </div>
+</div>
+<!-- Capacity Utilization Capsule with Progress Bar -->
+<div class="col-span-3 bg-[#0d204a] border border-cyan-400/60 rounded-xl px-3 py-1.5 flex items-center justify-between gap-3 shadow-[0_0_15px_rgba(6,182,212,0.25)] h-full">
+  <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center shrink-0 shadow-md">
+    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"></path>
+    </svg>
+  </div>
+  <div class="flex-1 flex flex-col justify-center">
+    <div class="flex items-center justify-between leading-none">
+      <span class="text-[11px] font-semibold text-sky-200">Tổng đăng ký</span>
+      <span class="text-xs font-black text-white tabular-nums">56 / 64 chỗ</span>
+    </div>
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-900 rounded-full h-2 mt-1 overflow-hidden border border-emerald-500/40">
+      <div class="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-[0_0_8px_#10b981]" style="width: 88%;"></div>
+    </div>
+  </div>
+  <div class="text-base font-black text-emerald-400 shrink-0 tabular-nums">
+    88%
+  </div>
+</div></footer>
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- END: MainDashboardLayout -->
+
+
+</body></html>

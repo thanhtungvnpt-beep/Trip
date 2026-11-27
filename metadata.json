@@ -1,0 +1,6 @@
+{
+  "name": "Vendor Trip Booking Pro",
+  "description": "Hệ thống quản lý đăng ký và điều phối xe đưa đón Vendor SEV với 2 lộ trình và 5 chuyến mỗi ngày.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
